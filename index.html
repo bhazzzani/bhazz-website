@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhazz Technologies Ltd — Powering Connectivity. Enabling Business.</title>
+<meta name="description" content="Bhazz Technologies Ltd is a Cisco-certified network infrastructure and IT equipment supply company based in Abuja, Nigeria.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+ --navy: #061525;
+ --blue: #0D3A6E;
+ --mid: #1565C0;
+ --sky: #2E86DE;
+ --ice: #A8CCF0;
+ --white: #F5F9FF;
+ --gray: #8A9BB0;
+ --light: #EEF4FC;
+ --border: #D0E0F0;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--white); color: #1A2A3A; overflow-x: hidden; }
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+background: rgba(6,21,37,0.97); backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(46,134,222,0.15);
+padding: 0 5%; display: flex; align-items: center;
+justify-content: space-between; height: 68px;
+}
+.nav-brand { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 1.5px; color: #fff; text-decoration: none; }
+.nav-brand span { color: var(–sky); }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-family: ‘DM Mono’, monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(–ice); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { background: var(–sky) !important; color: #fff !important; padding: 8px 18px; border-radius: 6px; }
+.nav-cta:hover { background: var(–mid) !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+
+/* HERO */
+#home {
+min-height: 100vh; background: var(–navy);
+display: flex; align-items: center; position: relative;
+overflow: hidden; padding: 120px 5% 80px;
+}
+.hero-grid {
+position: absolute; inset: 0;
+background-image: linear-gradient(rgba(46,134,222,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(46,134,222,0.07) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+.hero-glow { position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(21,101,192,0.2) 0%, transparent 65%); pointer-events: none; }
+.hero-glow2 { position: absolute; bottom: -150px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(46,134,222,0.1) 0%, transparent 65%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; max-width: 720px; }
+.hero-badge {
+display: inline-flex; align-items: center; gap: 8px;
+background: rgba(46,134,222,0.12); border: 1px solid rgba(46,134,222,0.3);
+border-radius: 100px; padding: 6px 16px;
+font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 2px;
+color: var(–ice); text-transform: uppercase; margin-bottom: 28px;
+animation: fadeUp 0.7s ease both;
+}
+.hero-badge::before { content: ‘’; width: 7px; height: 7px; border-radius: 50%; background: #4CAF50; box-shadow: 0 0 8px #4CAF50; }
+.hero-title { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; color: #fff; margin-bottom: 24px; animation: fadeUp 0.7s 0.1s ease both; }
+.hero-title .accent { color: var(–sky); }
+.hero-sub { font-size: 17px; font-weight: 300; color: var(–ice); line-height: 1.7; max-width: 560px; margin-bottom: 40px; animation: fadeUp 0.7s 0.2s ease both; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+.btn-primary { background: var(–sky); color: #fff; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
+.btn-primary:hover { background: var(–mid); transform: translateY(-2px); }
+.btn-outline { border: 1.5px solid rgba(168,204,240,0.4); color: var(–ice); padding: 14px 28px; border-radius: 8px; font-weight: 500; font-size: 14px; text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.2s; display: inline-block; }
+.btn-outline:hover { border-color: var(–ice); color: #fff; transform: translateY(-2px); }
+.hero-stats { display: flex; gap: 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(46,134,222,0.15); animation: fadeUp 0.7s 0.4s ease both; flex-wrap: wrap; }
+.stat-item { display: flex; flex-direction: column; gap: 4px; }
+.stat-num { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 28px; color: #fff; }
+.stat-label { font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 2px; color: var(–gray); text-transform: uppercase; }
+
+/* SECTIONS */
+section { padding: 100px 5%; }
+.section-tag { font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(–sky); margin-bottom: 12px; display: block; }
+.section-title { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; color: var(–navy); margin-bottom: 16px; }
+.section-sub { font-size: 16px; font-weight: 300; color: #4A6080; line-height: 1.7; max-width: 560px; }
+
+/* ABOUT */
+#about { background: #fff; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+.about-card { background: var(–navy); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+.about-card::before { content: ‘’; position: absolute; inset: 0; background-image: linear-gradient(rgba(46,134,222,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(46,134,222,0.06) 1px, transparent 1px); background-size: 32px 32px; }
+.about-card-inner { position: relative; z-index: 1; }
+.cert-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(46,134,222,0.15); border: 1px solid rgba(46,134,222,0.3); border-radius: 10px; padding: 12px 20px; margin-bottom: 24px; }
+.cert-badge svg { width: 24px; height: 24px; stroke: var(–sky); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cert-text { font-family: ‘DM Mono’, monospace; font-size: 11px; letter-spacing: 1.5px; color: var(–ice); }
+.about-card-title { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 26px; color: #fff; margin-bottom: 12px; }
+.about-card-sub { font-size: 14px; font-weight: 300; color: var(–ice); line-height: 1.7; }
+.about-accent { position: absolute; bottom: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(46,134,222,0.1); border: 1px solid rgba(46,134,222,0.2); }
+.about-text { display: flex; flex-direction: column; gap: 20px; }
+.about-text p { font-size: 15px; font-weight: 300; color: #3A5070; line-height: 1.8; }
+.about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.value-item { background: var(–light); border: 1px solid var(–border); border-radius: 10px; padding: 16px; }
+.value-label { font-family: ‘Syne’, sans-serif; font-weight: 600; font-size: 13px; color: var(–navy); margin-bottom: 4px; }
+.value-desc { font-size: 12px; font-weight: 300; color: var(–gray); line-height: 1.5; }
+
+/* SERVICES */
+#services { background: var(–light); }
+.services-header { max-width: 600px; margin-bottom: 60px; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { background: #fff; border: 1px solid var(–border); border-radius: 16px; padding: 32px; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; position: relative; overflow: hidden; }
+.service-card::before { content: ‘’; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(–sky); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(13,58,110,0.12); border-color: var(–sky); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon { width: 48px; height: 48px; background: var(–light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid var(–border); }
+.service-icon svg { width: 22px; height: 22px; stroke: var(–sky); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.service-name { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 17px; color: var(–navy); margin-bottom: 10px; }
+.service-desc { font-size: 13px; font-weight: 300; color: #4A6080; line-height: 1.7; margin-bottom: 20px; }
+.service-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.service-list li { font-size: 12px; color: #5A7090; padding-left: 14px; position: relative; font-weight: 300; line-height: 1.5; }
+.service-list li::before { content: ‘’; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(–sky); }
+
+/* PORTFOLIO */
+#portfolio { background: #fff; }
+.portfolio-header { margin-bottom: 60px; }
+.coming-soon-banner { background: var(–navy); border-radius: 20px; padding: 80px 60px; text-align: center; position: relative; overflow: hidden; margin-bottom: 40px; }
+.coming-soon-banner::before { content: ‘’; position: absolute; inset: 0; background-image: linear-gradient(rgba(46,134,222,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(46,134,222,0.06) 1px, transparent 1px); background-size: 40px 40px; }
+.cs-inner { position: relative; z-index: 1; }
+.cs-icon { width: 72px; height: 72px; background: rgba(46,134,222,0.12); border: 1px solid rgba(46,134,222,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+.cs-icon svg { width: 32px; height: 32px; stroke: var(–sky); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cs-title { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 32px; color: #fff; margin-bottom: 16px; }
+.cs-text { font-size: 15px; font-weight: 300; color: var(–ice); line-height: 1.8; max-width: 580px; margin: 0 auto 32px; }
+.cs-tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.cs-tag { background: rgba(46,134,222,0.12); border: 1px solid rgba(46,134,222,0.25); border-radius: 100px; padding: 6px 16px; font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 1.5px; color: var(–ice); text-transform: uppercase; }
+.portfolio-placeholder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.placeholder-card { background: var(–light); border: 1px dashed var(–border); border-radius: 12px; padding: 32px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.placeholder-card .ph-icon { width: 40px; height: 40px; background: var(–border); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.placeholder-card .ph-icon svg { width: 18px; height: 18px; stroke: var(–gray); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ph-label { font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 2px; color: var(–gray); text-transform: uppercase; }
+
+/* CONTACT */
+#contact { background: var(–navy); position: relative; overflow: hidden; }
+#contact::before { content: ‘’; position: absolute; inset: 0; background-image: linear-gradient(rgba(46,134,222,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(46,134,222,0.05) 1px, transparent 1px); background-size: 48px 48px; }
+.contact-inner { position: relative; z-index: 1; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 60px; }
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-info .section-title { color: #fff; }
+.contact-info .section-sub { color: var(–ice); }
+.contact-items { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+.contact-row { display: flex; align-items: center; gap: 14px; }
+.c-icon { width: 40px; height: 40px; background: rgba(46,134,222,0.12); border: 1px solid rgba(46,134,222,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.c-icon svg { width: 16px; height: 16px; stroke: var(–sky); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c-label { font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 2px; color: var(–gray); text-transform: uppercase; margin-bottom: 2px; }
+.c-value { font-size: 14px; color: var(–ice); font-weight: 400; }
+.contact-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(46,134,222,0.15); border-radius: 16px; padding: 40px; }
+.form-title { font-family: ‘Syne’, sans-serif; font-weight: 600; font-size: 20px; color: #fff; margin-bottom: 24px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-family: ‘DM Mono’, monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(–gray); margin-bottom: 7px; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(46,134,222,0.2); border-radius: 8px; padding: 12px 16px; font-family: ‘Outfit’, sans-serif; font-size: 14px; color: #fff; outline: none; transition: border-color 0.2s; appearance: none; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(168,204,240,0.35); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(–sky); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group select option { background: var(–navy); color: #fff; }
+.form-submit { width: 100%; background: var(–sky); color: #fff; border: none; padding: 14px; border-radius: 8px; font-family: ‘Outfit’, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 0.2s; margin-top: 6px; }
+.form-submit:hover { background: var(–mid); }
+
+/* FOOTER */
+footer { background: #020C16; padding: 40px 5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(46,134,222,0.1); flex-wrap: wrap; gap: 16px; }
+.footer-brand { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 16px; color: #fff; letter-spacing: 1px; }
+.footer-brand span { color: var(–sky); }
+.footer-copy { font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 1px; color: #3A5A7A; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-family: ‘DM Mono’, monospace; font-size: 10px; letter-spacing: 1.5px; color: #3A5A7A; text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+.footer-links a:hover { color: var(–sky); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* MOBILE */
+@media (max-width: 768px) {
+.nav-links { display: none; }
+.hamburger { display: flex; }
+.nav-links.open { display: flex; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: var(–navy); padding: 24px 5%; gap: 20px; border-bottom: 1px solid rgba(46,134,222,0.15); }
+.about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+.services-grid, .portfolio-placeholder-grid { grid-template-columns: 1fr; }
+.about-values { grid-template-columns: 1fr; }
+.hero-stats { gap: 28px; }
+.coming-soon-banner { padding: 48px 28px; }
+footer { flex-direction: column; text-align: center; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+ <a href="#home" class="nav-brand">BHAZZ<span>.</span></a>
+ <ul class="nav-links" id="navLinks">
+   <li><a href="#home">Home</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#portfolio">Projects</a></li>
+   <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleNav()">
+   <span></span><span></span><span></span>
+ </div>
+</nav>
+
+<!-- HERO -->
+
+<section id="home">
+ <div class="hero-grid"></div>
+ <div class="hero-glow"></div>
+ <div class="hero-glow2"></div>
+ <div class="hero-content">
+   <div class="hero-badge">Cisco Certified · Abuja, Nigeria · Nationwide</div>
+   <h1 class="hero-title">Powering<br><span class="accent">Connectivity.</span><br>Enabling Business.</h1>
+   <p class="hero-sub">Bhazz Technologies Ltd delivers world-class network infrastructure, enterprise ICT solutions, and IT equipment supply to businesses and institutions across Nigeria.</p>
+   <div class="hero-btns">
+     <a href="#services" class="btn-primary">Explore Our Services</a>
+     <a href="#contact" class="btn-outline">Get a Free Consultation</a>
+   </div>
+   <div class="hero-stats">
+     <div class="stat-item"><span class="stat-num">Cisco</span><span class="stat-label">Certified Team</span></div>
+     <div class="stat-item"><span class="stat-num">36+</span><span class="stat-label">States Coverage</span></div>
+     <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Service Arms</span></div>
+     <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Managed Support</span></div>
+   </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+ <div class="about-grid">
+   <div class="about-visual reveal">
+     <div class="about-card">
+       <div class="about-card-inner">
+         <div class="cert-badge">
+           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+           <span class="cert-text">Cisco Certified Professional</span>
+         </div>
+         <div class="about-card-title">Led by Certified Expertise</div>
+         <p class="about-card-sub">Our founder and CEO, Abdulbasit Hassan Kolawole, is a Cisco-certified professional bringing internationally recognized standards to every project we undertake.</p>
+       </div>
+       <div class="about-accent"></div>
+     </div>
+   </div>
+   <div class="about-text reveal">
+     <span class="section-tag">Who We Are</span>
+     <h2 class="section-title">Nigeria's Trusted ICT Infrastructure Partner</h2>
+     <p>Bhazz Technologies Ltd is a Nigerian-registered technology company headquartered in Abuja, FCT, with the capacity to deliver services nationwide. We specialize in network infrastructure engineering and IT equipment supply.</p>
+     <p>We combine deep technical expertise with a practical, client-first approach — delivering solutions tailored to Nigeria's business environment and built to last.</p>
+     <div class="about-values">
+       <div class="value-item"><div class="value-label">Our Mission</div><div class="value-desc">Deliver world-class network solutions that power businesses and institutions nationwide.</div></div>
+       <div class="value-item"><div class="value-label">Our Vision</div><div class="value-desc">Become Nigeria's most trusted technology infrastructure partner.</div></div>
+       <div class="value-item"><div class="value-label">Nationwide</div><div class="value-desc">Headquartered in Abuja with capacity to execute projects across all 36 states.</div></div>
+       <div class="value-item"><div class="value-label">Client-First</div><div class="value-desc">Every solution tailored to the client's needs, budget, and long-term goals.</div></div>
+     </div>
+   </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+ <div class="services-header reveal">
+   <span class="section-tag">What We Do</span>
+   <h2 class="section-title">End-to-End ICT Solutions</h2>
+   <p class="section-sub">From network design to equipment supply, we cover every aspect of your technology infrastructure needs.</p>
+ </div>
+ <div class="services-grid">
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+     <div class="service-name">Network Design & Installation</div>
+     <p class="service-desc">Enterprise-grade network architecture designed and deployed to your exact specifications.</p>
+     <ul class="service-list"><li>LAN, WAN, Fiber & Wireless networks</li><li>Structured cabling & access points</li><li>Network security & firewall setup</li><li>On-site installation & commissioning</li></ul>
+   </div>
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+     <div class="service-name">Data Center Solutions</div>
+     <p class="service-desc">Comprehensive data center setup, configuration, and ongoing optimization services.</p>
+     <ul class="service-list"><li>Data center design & build-out</li><li>Server rack installation & cabling</li><li>Cooling & power infrastructure</li><li>Performance tuning & optimization</li></ul>
+   </div>
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+     <div class="service-name">Managed Network Services</div>
+     <p class="service-desc">Proactive monitoring and management so your network stays reliable 24/7.</p>
+     <ul class="service-list"><li>24/7 performance monitoring</li><li>Proactive fault detection & resolution</li><li>Monthly reporting & analytics</li><li>Remote & on-site support</li></ul>
+   </div>
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="7" rx="1"/><rect x="15" y="3" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="7" rx="1"/><rect x="15" y="14" width="7" height="7" rx="1"/></svg></div>
+     <div class="service-name">Government & Corporate ICT</div>
+     <p class="service-desc">Large-scale ICT infrastructure deployment for government agencies and corporations.</p>
+     <ul class="service-list"><li>Government agency ICT rollouts</li><li>Corporate campus networking</li><li>Compliance-ready infrastructure</li><li>Multi-site deployments</li></ul>
+   </div>
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+     <div class="service-name">IT Equipment Supply</div>
+     <p class="service-desc">Reliable procurement and supply of quality IT hardware for your organization.</p>
+     <ul class="service-list"><li>Computers, servers & workstations</li><li>Routers, switches & access points</li><li>Order-and-supply — zero stock risk</li><li>After-sales support & guidance</li></ul>
+   </div>
+   <div class="service-card reveal">
+     <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+     <div class="service-name">Technical Consultation</div>
+     <p class="service-desc">Expert advice to help you make the right technology decisions for your organization.</p>
+     <ul class="service-list"><li>Network audit & assessment</li><li>ICT strategy & roadmap planning</li><li>Vendor-neutral recommendations</li><li>Budget & procurement guidance</li></ul>
+   </div>
+ </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+ <div class="portfolio-header reveal">
+   <span class="section-tag">Our Work</span>
+   <h2 class="section-title">Projects & Portfolio</h2>
+ </div>
+ <div class="coming-soon-banner reveal">
+   <div class="cs-inner">
+     <div class="cs-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+     <div class="cs-title">Projects In Progress</div>
+     <p class="cs-text">We are currently executing our first set of client engagements and building our project portfolio. This section will be updated with detailed case studies, client testimonials, and project outcomes as our work progresses. Check back soon.</p>
+     <div class="cs-tags">
+       <span class="cs-tag">Network Infrastructure</span>
+       <span class="cs-tag">Enterprise ICT</span>
+       <span class="cs-tag">IT Equipment Supply</span>
+       <span class="cs-tag">Abuja & Nationwide</span>
+     </div>
+   </div>
+ </div>
+ <div class="portfolio-placeholder-grid reveal">
+   <div class="placeholder-card"><div class="ph-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="ph-label">Project Coming Soon</div></div>
+   <div class="placeholder-card"><div class="ph-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div class="ph-label">Project Coming Soon</div></div>
+   <div class="placeholder-card"><div class="ph-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="ph-label">Project Coming Soon</div></div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+ <div class="contact-inner">
+   <div class="contact-grid">
+     <div class="contact-info reveal">
+       <div>
+         <span class="section-tag">Get In Touch</span>
+         <h2 class="section-title">Let's Build Something Great Together</h2>
+         <p class="section-sub">Have a project in mind or need ICT consultation? Reach out — we respond within 24 hours.</p>
+       </div>
+       <div class="contact-items">
+         <div class="contact-row"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div><div><div class="c-label">Phone</div><div class="c-value">+234 703 707 1803</div></div></div>
+         <div class="contact-row"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="c-label">Email</div><div class="c-value">bhazztechnologies@yahoo.com</div></div></div>
+         <div class="contact-row"><div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="c-label">Location</div><div class="c-value">Abuja, FCT, Nigeria · Nationwide</div></div></div>
+       </div>
+     </div>
+     <div class="contact-form reveal">
+       <div class="form-title">Send Us a Message</div>
+       <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+       <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+       <div class="form-group"><label>Service Needed</label>
+         <select><option value="" disabled selected>Select a service</option><option>Network Design & Installation</option><option>Data Center Solutions</option><option>Managed Network Services</option><option>Government / Corporate ICT</option><option>IT Equipment Supply</option><option>Technical Consultation</option></select>
+       </div>
+       <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project..."></textarea></div>
+       <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+     </div>
+   </div>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-brand">BHAZZ<span>.</span>TECHNOLOGIES</div>
+ <div class="footer-copy">© 2026 Bhazz Technologies Ltd. All rights reserved.</div>
+ <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+function toggleNav() {
+ document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+const observer = new IntersectionObserver((entries) => {
+ entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function handleSubmit() {
+ const btn = document.querySelector('.form-submit');
+ btn.textContent = '✓ Message Sent!';
+ btn.style.background = '#2E7D32';
+ setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+}
+</script>
+
+</body>
+</html>
